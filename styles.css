@@ -43,3 +43,61 @@ h1 span{color:#086e83}.role{color:#214667}
 .portrait{display:block;width:152px;height:152px;object-fit:cover;object-position:center;border-radius:24px;border:4px solid white;box-shadow:0 12px 30px #315a9230;margin-bottom:23px;position:relative;z-index:1}
 @media(max-width:700px){.portrait{width:118px;height:118px;margin-bottom:18px;border-radius:20px}}
 }
+
+/* Portfolio motion: progressively enhanced, no JavaScript or libraries required. */
+@media screen and (prefers-reduced-motion:no-preference){
+  @keyframes portfolio-arrive {
+    from { opacity:0; translate:0 18px; }
+    to { opacity:1; translate:0 0; }
+  }
+  @keyframes portfolio-reveal {
+    from { opacity:.25; translate:0 20px; }
+    to { opacity:1; translate:0 0; }
+  }
+  .hero-inner>div>*{
+    animation:portfolio-arrive .65s cubic-bezier(.2,.75,.25,1) both;
+  }
+  .hero-inner h1{animation-delay:.08s}
+  .hero-inner .role{animation-delay:.16s}
+  .hero-inner .intro{animation-delay:.24s}
+  .hero-inner .actions{animation-delay:.32s}
+  .hero-inner .status{animation-delay:.4s}
+  .identity{animation:portfolio-arrive .85s .14s cubic-bezier(.2,.75,.25,1) both}
+  .project,.skill,.experience,.cert-icon,.portrait,.chip,.award{
+    transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background-color .25s ease;
+  }
+  .button{transition:background .2s ease,transform .2s ease,box-shadow .2s ease}
+  .navlinks a{position:relative}
+  .navlinks a::after{
+    content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;
+    background:var(--blue);border-radius:2px;transform:scaleX(0);
+    transform-origin:left;transition:transform .22s ease;
+  }
+  .navlinks a:hover::after,.navlinks a:focus-visible::after{transform:scaleX(1)}
+  @media (hover:hover) and (pointer:fine){
+    .project:hover,.skill:hover,.experience:hover{
+      transform:translateY(-5px);box-shadow:0 18px 38px #1f45631a;border-color:#8abcca;
+    }
+    .project .browser{transition:transform .35s ease}
+    .project:hover .browser{transform:translateY(-4px)}
+    .button:hover{box-shadow:0 7px 18px #1f45631c}
+    .portrait:hover{transform:scale(1.035)}
+    .chip:hover{transform:translateY(-2px);background-color:#d5eef0;border-color:#8abcca}
+    .cert:hover .cert-icon{transform:translateY(-3px);box-shadow:0 5px 14px #1f45631c}
+  }
+  @supports (animation-timeline:view()) and (animation-range:entry 0% entry 85%){
+    section .sec-head, .project, .skill, .experience, .entry, .cert, .award, .contact .wrap{
+      animation:portfolio-reveal linear both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 85%;
+    }
+    section .sec-head:focus-within,.project:focus-within,.skill:focus-within,.experience:focus-within,
+    .entry:focus-within,.cert:focus-within,.award:focus-within,.contact .wrap:focus-within{
+      animation:none;opacity:1;translate:none;
+    }
+  }
+  @media(max-width:700px){.navlinks a::after{bottom:5px;left:6px;right:6px}}
+}
+@media screen and (prefers-reduced-motion:reduce){
+  .button:hover,.project:hover,.skill:hover,.experience:hover,.portrait:hover,.chip:hover{transform:none}
+}
